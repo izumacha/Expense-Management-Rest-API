@@ -51,11 +51,13 @@
 
 - **Docker** と **Docker Compose**（これだけあれば、後述のコマンド1つで動きます）
 
-Docker を使わず手元で直接動かしたい場合は、別途 **Java 21** と **PostgreSQL 16** が必要です（→「Docker を使わずに動かす」参照）。
+Docker を使わず手元で直接動かしたい場合は、別途 **Java 21** と **PostgreSQL 19** が必要です（→「Docker を使わずに動かす」参照）。
 
 ---
 
 ## 使ってみる（最短ルート）
+
+既存の PostgreSQL 16 環境を更新する場合は、起動前に[バックアップと移行手順](docs/backup.md)を確認してください。19 は新しいボリュームに空の DB を作成します。
 
 ### 0. 環境変数を用意する
 
@@ -369,7 +371,7 @@ CREATE INDEX idx_audit_logs_entity      ON audit_logs (entity_name, entity_id);
 
 ### DB バックアップ（取得）
 
-DB の実体は名前付きボリューム `db-data` にあります。バックアップは `pg_dump` の**カスタム形式**（`-Fc`。圧縮され、`pg_restore` で部分復元も可能）で取得します。コンテナ内のローカル接続はパスワード入力なしで実行できます。
+DB の実体は名前付きボリューム `db-data-pg19` にあります。バックアップは `pg_dump` の**カスタム形式**（`-Fc`。圧縮され、`pg_restore` で部分復元も可能）で取得します。コンテナ内のローカル接続はパスワード入力なしで実行できます。
 
 > **自動化する場合**: スクリプト（`scripts/backup-db.sh` / `scripts/restore-db.sh`）と
 > GitHub Actions（`.github/workflows/backup.yml`。毎日 JST 03:00 に暗号化ダンプを artifact 保存）を
@@ -411,7 +413,7 @@ cron はエラーを画面に出さないため、**失敗に気づける経路�
 - コマンドを絶対パス（`/usr/bin/docker compose ...`）で書く
 - 投入前に `env -i /bin/sh -c 'cd /path/to/Expense-Management-Rest-API && docker compose ps'` で、環境変数をほぼ空にした状態を模して確認する
 
-バックアップファイルには支出データがそのまま含まれるため、リポジトリにコミットせず（`backup/` は `.gitignore` 済み）、保管先のアクセス権に注意してください。また、`backup/` は DB ボリューム `db-data` と**同じホスト上**にあります。この状態ではディスク故障や誤操作で DB とバックアップを同時に失うため、取得した dump は別のストレージ（別ホスト・オブジェクトストレージ等）へ複製してください。
+バックアップファイルには支出データがそのまま含まれるため、リポジトリにコミットせず（`backup/` は `.gitignore` 済み）、保管先のアクセス権に注意してください。また、`backup/` は DB ボリューム `db-data-pg19` と**同じホスト上**にあります。この状態ではディスク故障や誤操作で DB とバックアップを同時に失うため、取得した dump は別のストレージ（別ホスト・オブジェクトストレージ等）へ複製してください。
 
 ### DB リストア（復元）
 
@@ -452,7 +454,7 @@ docker compose stop app \
 
 ## Docker を使わずに動かす
 
-手元に **Java 21** と **PostgreSQL 16** を用意できる場合は、直接起動できます。
+手元に **Java 21** と **PostgreSQL 19** を用意できる場合は、直接起動できます。
 **起動前に `SPRING_DATASOURCE_PASSWORD` を必ず設定**してください（未設定だと安全側に倒して起動しません）。
 
 ```bash
@@ -493,7 +495,7 @@ export SPRING_JPA_HIBERNATE_DDL_AUTO=update
 |------|----------|------------------|
 | 言語 | Java 21 | プログラム本体を書く言語 |
 | フレームワーク | Spring Boot 3.3 | Web API を手早く作るための土台 |
-| データベース | PostgreSQL 16 | 支出データを保存する場所 |
+| データベース | PostgreSQL 19 | 支出データを保存する場所 |
 | ビルド | Maven | ソースから実行ファイルを組み立てる道具 |
 | 補助 | Lombok | 定型コードを自動生成して短く書く道具 |
 | 実行環境 | Docker / docker-compose | アプリと DB をまとめて起動する仕組み |
@@ -583,11 +585,13 @@ Every expense belongs to exactly one category. The flow is: create a category fi
 
 - **Docker** and **Docker Compose** (with just these, a single command below gets it running)
 
-If you prefer to run it directly without Docker, you'll separately need **Java 21** and **PostgreSQL 16** (see "Running without Docker").
+If you prefer to run it directly without Docker, you'll separately need **Java 21** and **PostgreSQL 19** (see "Running without Docker").
 
 ---
 
 ## Try it out (shortest path)
+
+Upgrading an existing PostgreSQL 16 installation? Follow the [backup and migration procedure](docs/backup.md) before starting Compose. Version 19 initializes an empty database in a new volume.
 
 ### 0. Set up environment variables
 
@@ -853,7 +857,7 @@ toward overlapping duplicates rather than dropping entries; de-duplicate afterwa
 
 ### Taking a database backup
 
-The database lives in the named volume `db-data`. Take backups with `pg_dump` in **custom format** (`-Fc`: compressed, and `pg_restore` can restore selectively). Local connections inside the container require no password prompt.
+The database lives in the named volume `db-data-pg19`. Take backups with `pg_dump` in **custom format** (`-Fc`: compressed, and `pg_restore` can restore selectively). Local connections inside the container require no password prompt.
 
 > **To automate this**: the repo ships scripts (`scripts/backup-db.sh` / `scripts/restore-db.sh`) and a
 > GitHub Actions workflow (`.github/workflows/backup.yml`, which uploads an encrypted dump as an artifact
@@ -895,7 +899,7 @@ cron reports nothing to your screen, so **make sure failures can reach you**: se
 - Use absolute paths in the command (`/usr/bin/docker compose ...`).
 - Before installing it, test with a near-empty environment: `env -i /bin/sh -c 'cd /path/to/Expense-Management-Rest-API && docker compose ps'`.
 
-Backup files contain the raw expense data: do not commit them (`backup/` is gitignored) and control access to wherever they are stored. Note also that `backup/` sits on the **same host** as the `db-data` volume — a disk failure or a stray delete would take the database and every backup at once, so copy the dumps to separate storage (another host, object storage, etc.).
+Backup files contain the raw expense data: do not commit them (`backup/` is gitignored) and control access to wherever they are stored. Note also that `backup/` sits on the **same host** as the `db-data-pg19` volume — a disk failure or a stray delete would take the database and every backup at once, so copy the dumps to separate storage (another host, object storage, etc.).
 
 ### Restoring the database
 
@@ -936,7 +940,7 @@ This repository is an MVP. The following are **intentionally not implemented** a
 
 ## Running without Docker
 
-If you can provide **Java 21** and **PostgreSQL 16** locally, you can start it directly.
+If you can provide **Java 21** and **PostgreSQL 19** locally, you can start it directly.
 **Before starting, you must set `SPRING_DATASOURCE_PASSWORD`** (it fails to start if it is missing, by design).
 
 ```bash
@@ -978,7 +982,7 @@ The connection and other settings can be overridden with these environment varia
 |------|------------|---------------|
 | Language | Java 21 | The language the program is written in |
 | Framework | Spring Boot 3.3 | A foundation for building Web APIs quickly |
-| Database | PostgreSQL 16 | Where expense data is stored |
+| Database | PostgreSQL 19 | Where expense data is stored |
 | Build | Maven | Tool that assembles an executable from source |
 | Helper | Lombok | Tool that auto-generates boilerplate to keep code short |
 | Runtime | Docker / docker-compose | Mechanism to start the app and DB together |
