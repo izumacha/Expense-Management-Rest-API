@@ -34,11 +34,11 @@ import org.springframework.data.domain.Pageable;
 // 並び順（どの列で昇順/降順に並べるか）を表す型
 import org.springframework.data.domain.Sort;
 // MockMvc の自動設定（フィルタの有効・無効を制御する）アノテーション
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 // Web スライステストを有効化するアノテーション
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 // サービスをモック Bean として差し込むアノテーション
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 // 依存を注入するアノテーション
 import org.springframework.beans.factory.annotation.Autowired;
 // HTTP リクエストを擬似実行するクライアント
@@ -82,7 +82,7 @@ class CategoryControllerTest {
     private MockMvc mockMvc;
 
     // コントローラが依存するカテゴリサービスのモック
-    @MockBean
+    @MockitoBean
     private CategoryService categoryService;
 
     // POST: 正しい入力なら 201 Created と本体が返ることを検証する

@@ -2,7 +2,7 @@
 package com.izumacha.expensetracker.web;
 
 // JSON へ直列化するための Jackson の中心クラス
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 // HTTP レスポンスを操作するためのサーブレット API
 import jakarta.servlet.http.HttpServletResponse;
 // 文字コードを定数で扱うためのクラス

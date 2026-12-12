@@ -2,7 +2,7 @@
 package com.izumacha.expensetracker.config;
 
 // SecurityConfig のコンストラクタが必要とする ObjectMapper
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 
 // テストメソッドを宣言するアノテーション
 import org.junit.jupiter.api.Test;

@@ -15,9 +15,9 @@ import org.junit.jupiter.api.Test;
 // 依存を注入するアノテーション
 import org.springframework.beans.factory.annotation.Autowired;
 // Web スライステストを有効化するアノテーション
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 // サービスをモック Bean として差し込むアノテーション
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 // 実物の設定クラスをスライスへ読み込むアノテーション
 import org.springframework.context.annotation.Import;
 // テスト用にプロパティを上書きするアノテーション
@@ -56,7 +56,7 @@ class CorsPolicyTest {
     private MockMvc mockMvc;
 
     // コントローラが依存するカテゴリサービスのモック（CORS 判定はコントローラ到達前に行われる）
-    @MockBean
+    @MockitoBean
     private CategoryService categoryService;
 
     // 許可オリジンからのプリフライトは 200 になり、許可オリジンがヘッダで返ることを検証する

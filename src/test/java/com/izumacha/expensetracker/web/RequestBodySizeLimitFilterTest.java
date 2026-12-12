@@ -15,16 +15,16 @@ import com.izumacha.expensetracker.dto.response.CategoryResponse;
 import com.izumacha.expensetracker.service.CategoryService;
 
 // JSON へ直列化するための Jackson の中心クラス
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 
 // テストメソッドを宣言するアノテーション
 import org.junit.jupiter.api.Test;
 // 依存を注入するアノテーション
 import org.springframework.beans.factory.annotation.Autowired;
 // Web スライステストを有効化するアノテーション
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 // サービスをモック Bean として差し込むアノテーション
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 // テスト用にプロパティを上書きするアノテーション
 import org.springframework.test.context.TestPropertySource;
 // HTTP リクエストを擬似実行するクライアント
@@ -64,7 +64,7 @@ class RequestBodySizeLimitFilterTest {
     private MockMvc mockMvc;
 
     // コントローラが依存するカテゴリサービスのモック
-    @MockBean
+    @MockitoBean
     private CategoryService categoryService;
 
     // JSON 本文を組み立てるためのマッパー

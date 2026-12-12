@@ -17,11 +17,11 @@ import org.junit.jupiter.api.Test;
 // 依存を注入するアノテーション
 import org.springframework.beans.factory.annotation.Autowired;
 // Web スライステストを有効化するアノテーション
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 // 監査ログの記録先（AuthTokenService の依存。モックとして差し込む）
 import com.izumacha.expensetracker.audit.AuditRecorder;
 // 依存をモック Bean として差し込むアノテーション
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 // 実物の設定クラス・サービスをスライスへ読み込むアノテーション
 import org.springframework.context.annotation.Import;
 // テスト実行時に動的な値でプロパティを与える仕組み（bcrypt ハッシュを実行時生成するために使う）
@@ -37,7 +37,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
 // レスポンス本体の JSON を検証用に読み戻すための Jackson の中心クラス
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 // レスポンス本体のバイト列を UTF-8 として読み戻すための文字コード定数
 // （MockHttpServletResponse の getContentAsString() は既定で ISO-8859-1 解釈になり日本語が化けるため）
 import java.nio.charset.StandardCharsets;
@@ -87,7 +87,7 @@ class AuthControllerTest {
     // AuthTokenService が認証の成否を記録するために依存する監査ログの入口。
     // 本テストの関心はトークン発行の応答契約なので、記録先はモックにして DB を持ち込まない
     // （記録の内容そのものは AuthenticationAuditScopeTest が検証する）
-    @MockBean
+    @MockitoBean
     private AuditRecorder auditRecorder;
 
     // 発行されたトークンの中身（署名・主体）を検証するためのデコーダ（JwtConfig の実物）

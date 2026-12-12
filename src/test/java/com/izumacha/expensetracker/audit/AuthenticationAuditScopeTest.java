@@ -30,9 +30,9 @@ import org.junit.jupiter.api.Test;
 // 依存を注入するアノテーション
 import org.springframework.beans.factory.annotation.Autowired;
 // Web スライステストを有効化するアノテーション
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 // 依存をモック Bean として差し込むアノテーション
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 // 実物の設定クラス・Bean をスライスへ読み込むアノテーション
 import org.springframework.context.annotation.Import;
 // bcrypt ハッシュを実行時に生成するためのエンコーダ
@@ -126,11 +126,11 @@ class AuthenticationAuditScopeTest {
     private JwtEncoder jwtEncoder;
 
     // カテゴリコントローラが依存するサービスのモック
-    @MockBean
+    @MockitoBean
     private CategoryService categoryService;
 
     // 監査ログ記録の入口のモック（呼ばれる／呼ばれないを検証する対象）
-    @MockBean
+    @MockitoBean
     private AuditRecorder auditRecorder;
 
     // 各テスト前にサービスのモック応答を用意する

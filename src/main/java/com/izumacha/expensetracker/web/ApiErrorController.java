@@ -2,7 +2,7 @@
 package com.izumacha.expensetracker.web;
 
 // JSON へ直列化するための Jackson の中心クラス
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 // 外部向けエラーメッセージ定数を参照する
 import com.izumacha.expensetracker.exception.ErrorMessages;
 // エラーディスパッチ時にサーブレットコンテナが設定する属性名の定数（jakarta.servlet.error.status_code 等）
@@ -14,7 +14,7 @@ import jakarta.servlet.http.HttpServletResponse;
 // 入出力例外型
 import java.io.IOException;
 // Spring Boot に「エラーページの実装」であることを伝えるマーカーインタフェース
-import org.springframework.boot.web.servlet.error.ErrorController;
+import org.springframework.boot.webmvc.error.ErrorController;
 // HTTP ステータスを表す列挙
 import org.springframework.http.HttpStatus;
 // リクエストをメソッドへマッピングするアノテーション

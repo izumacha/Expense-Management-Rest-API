@@ -60,6 +60,26 @@ spring:
       max-file-size: 1MB
       # リクエスト全体の最大サイズ
       max-request-size: 1MB
+  web:
+      # Pageable（ページ指定）の既定値・上限を一元管理する（§6 / §8 一覧の上限）
+      pageable:
+        # ページ番号・サイズのクエリパラメータ名（page / size）はデフォルトのまま使う
+        # 1 ページあたりの既定件数（size 未指定時）
+        default-page-size: 20
+        # 1 ページあたりの最大件数（これを超える size 指定は上限へ丸める。無制限取得による DoS を防ぐ）
+        max-page-size: 100
+  # JSON シリアライズ（Jackson）の設定
+  jackson:
+    # 日時の出力タイムゾーンを日本時間に固定し、サーバ稼働環境の TZ 差異をなくす
+    time-zone: Asia/Tokyo
+  # マルチパート（ファイルアップロード）の上限（巨大ボディによるリソース枯渇を防ぐ）
+  servlet:
+    # マルチパート関連の設定
+    multipart:
+      # 1 ファイルあたりの最大サイズ
+      max-file-size: 1MB
+      # リクエスト全体の最大サイズ
+      max-request-size: 1MB
   # MVC（DispatcherServlet）の設定
   mvc:
     # ハンドラが見つからない場合に既定の BasicErrorController に委譲せず
@@ -70,7 +90,7 @@ spring:
     resources:
       # 静的リソース用のハンドラマッピングを無効化する（API 専用アプリのため）。
       # これを true のままにすると "/**" が静的リソースハンドラに奪われ、
-      # throw-exception-if-no-handler-found が効かず NoHandlerFoundException が飛ばない
+      # API の未定義パスが静的ファイルとして扱われる
       add-mappings: false
 
 # サーバの設定

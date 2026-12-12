@@ -7,7 +7,7 @@ import com.izumacha.expensetracker.security.RateLimitFilter;
 // テストメソッドを宣言するアノテーション
 import org.junit.jupiter.api.Test;
 // Spring Security のフィルタチェーンの既定順序（-100）を保持する定数クラス
-import org.springframework.boot.autoconfigure.security.SecurityProperties;
+import org.springframework.boot.security.autoconfigure.web.servlet.SecurityFilterProperties;
 // クラスに付与された @Order アノテーションをメタアノテーション込みで読み取るユーティリティ
 import org.springframework.core.annotation.AnnotatedElementUtils;
 // フィルタの適用順を指定するアノテーション本体
@@ -20,7 +20,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 //
 // 【背景】本フィルタは「ボディを読み込む前（＝認証やその他の処理より手前）でサイズ超過を弾く」設計意図を
 // 持つ。RateLimitFilter と同じ理由で、Spring Boot は Security のフィルタチェーンを既定 order = -100
-// （SecurityProperties.DEFAULT_FILTER_ORDER）で登録するため、確実に先に実行させるには最小値付近の
+// （SecurityFilterProperties.DEFAULT_FILTER_ORDER）で登録するため、確実に先に実行させるには最小値付近の
 // @Order（Ordered.HIGHEST_PRECEDENCE + 1）を使う必要がある。この回帰を機械的に検知する。
 class RequestBodySizeLimitFilterOrderTest {
 
@@ -35,7 +35,7 @@ class RequestBodySizeLimitFilterOrderTest {
         assertThat(order).isNotNull();
         // その値が Spring Security の既定フィルタ順序（-100）より小さく、
         // サイズ上限判定が認証処理より先に実行されることを検証する
-        assertThat(order.value()).isLessThan(SecurityProperties.DEFAULT_FILTER_ORDER);
+        assertThat(order.value()).isLessThan(SecurityFilterProperties.DEFAULT_FILTER_ORDER);
     }
 
     // レート制限フィルタが、本文サイズ上限フィルタより確実に先に実行される（@Order の値が小さい）ことを

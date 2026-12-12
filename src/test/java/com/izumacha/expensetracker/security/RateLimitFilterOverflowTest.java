@@ -2,7 +2,7 @@
 package com.izumacha.expensetracker.security;
 
 // 429 応答の JSON を書き出すために filter が必要とする ObjectMapper
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 
 // テストメソッドを宣言するアノテーション
 import org.junit.jupiter.api.Test;

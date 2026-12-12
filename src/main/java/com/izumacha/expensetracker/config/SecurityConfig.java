@@ -2,7 +2,7 @@
 package com.izumacha.expensetracker.config;
 
 // JSON 応答を書き出すための Jackson の中心クラス
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 // 外部向けエラーメッセージ定数を参照する
 import com.izumacha.expensetracker.exception.ErrorMessages;
 // {status, message} 形式のエラー応答を書き出す共通ユーティリティ

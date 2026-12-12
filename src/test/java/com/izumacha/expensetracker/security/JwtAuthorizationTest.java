@@ -28,9 +28,9 @@ import org.junit.jupiter.api.Test;
 // 依存を注入するアノテーション
 import org.springframework.beans.factory.annotation.Autowired;
 // Web スライステストを有効化するアノテーション
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 // サービスをモック Bean として差し込むアノテーション
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 // 実物の設定クラスをスライスへ読み込むアノテーション
 import org.springframework.context.annotation.Import;
 // JWT の署名アルゴリズム（HS256）を表す列挙
@@ -85,7 +85,7 @@ class JwtAuthorizationTest {
     private JwtEncoder jwtEncoder;
 
     // コントローラが依存するカテゴリサービスのモック
-    @MockBean
+    @MockitoBean
     private CategoryService categoryService;
 
     // 各テスト前にサービスのモック応答を用意する
