@@ -494,7 +494,7 @@ export SPRING_JPA_HIBERNATE_DDL_AUTO=update
 | 分野 | 採用技術 | ひとことで言うと |
 |------|----------|------------------|
 | 言語 | Java 21 | プログラム本体を書く言語 |
-| フレームワーク | Spring Boot 3.3 | Web API を手早く作るための土台 |
+| フレームワーク | Spring Boot 4.1 | Web API を手早く作るための土台 |
 | データベース | PostgreSQL 19 | 支出データを保存する場所 |
 | ビルド | Maven | ソースから実行ファイルを組み立てる道具 |
 | 補助 | Lombok | 定型コードを自動生成して短く書く道具 |
@@ -981,7 +981,7 @@ The connection and other settings can be overridden with these environment varia
 | Area | Technology | In a nutshell |
 |------|------------|---------------|
 | Language | Java 21 | The language the program is written in |
-| Framework | Spring Boot 3.3 | A foundation for building Web APIs quickly |
+| Framework | Spring Boot 4.1 | A foundation for building Web APIs quickly |
 | Database | PostgreSQL 19 | Where expense data is stored |
 | Build | Maven | Tool that assembles an executable from source |
 | Helper | Lombok | Tool that auto-generates boilerplate to keep code short |

@@ -2,7 +2,7 @@
 package com.izumacha.expensetracker.security;
 
 // JSON 応答を書き出すための Jackson の中心クラス
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 // ログ出力に使うロガー本体
 import org.slf4j.Logger;
 // ロガーを生成するファクトリ

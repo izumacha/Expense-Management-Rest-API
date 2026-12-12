@@ -135,9 +135,7 @@ public class ApiUserConfig {
             // 上で登録した bcrypt エンコーダ（Spring が注入する）
             PasswordEncoder passwordEncoder) {
         // ユーザーストアとエンコーダを組み合わせる標準の認証プロバイダを生成する
-        DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
-        // ユーザー名の解決先としてユーザーストアを設定する
-        provider.setUserDetailsService(userDetailsService);
+        DaoAuthenticationProvider provider = new DaoAuthenticationProvider(userDetailsService);
         // パスワード照合に bcrypt エンコーダを設定する
         provider.setPasswordEncoder(passwordEncoder);
         // プロバイダを 1 つ束ねた認証マネージャを返す（ユーザー不在も既定で「資格情報不正」に丸められ、

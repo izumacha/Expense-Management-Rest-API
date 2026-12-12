@@ -2,9 +2,9 @@
 package com.izumacha.expensetracker.web;
 
 // レスポンス本体の JSON を検証用に読み戻すための Jackson の木構造ノード
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 // JSON へ直列化・逆直列化するための Jackson の中心クラス
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 // 外部向けエラーメッセージ定数を参照する
 import com.izumacha.expensetracker.exception.ErrorMessages;
 // ERROR ディスパッチ時の属性名の定数（jakarta.servlet.error.status_code 等）

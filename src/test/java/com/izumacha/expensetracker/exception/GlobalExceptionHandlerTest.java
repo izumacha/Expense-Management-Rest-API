@@ -22,11 +22,11 @@ import org.junit.jupiter.api.Test;
 // 依存を注入するアノテーション
 import org.springframework.beans.factory.annotation.Autowired;
 // MockMvc の自動設定（フィルタの有効・無効を制御する）アノテーション
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 // Web スライステストを有効化するアノテーション
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 // サービスをモック Bean として差し込むアノテーション
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 // DB アクセス障害を模す具象例外
 import org.springframework.dao.DataAccessResourceFailureException;
 // HTTP リクエストを擬似実行するクライアント
@@ -58,7 +58,7 @@ class GlobalExceptionHandlerTest {
     private MockMvc mockMvc;
 
     // コントローラが依存する支出サービスのモック
-    @MockBean
+    @MockitoBean
     private ExpenseService expenseService;
 
     // パス変数の型不一致（/api/expenses/abc）は 400 と {status,message} 形式になることを検証する

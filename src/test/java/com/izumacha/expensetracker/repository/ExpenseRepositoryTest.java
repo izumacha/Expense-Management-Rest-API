@@ -28,7 +28,7 @@ import org.junit.jupiter.api.Test;
 // 依存を注入するアノテーション
 import org.springframework.beans.factory.annotation.Autowired;
 // 永続化コンテキストを直接操作するテスト用 EntityManager
-import org.springframework.boot.test.autoconfigure.orm.jpa.TestEntityManager;
+import org.springframework.boot.jpa.test.autoconfigure.TestEntityManager;
 
 // 検証用の assertThat を取り込む（AssertJ）
 import static org.assertj.core.api.Assertions.assertThat;

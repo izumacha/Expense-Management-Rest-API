@@ -20,9 +20,9 @@ import org.junit.jupiter.api.Test;
 // 依存を注入するアノテーション
 import org.springframework.beans.factory.annotation.Autowired;
 // Web スライステストを有効化するアノテーション
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 // サービスをモック Bean として差し込むアノテーション
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 // テスト用にプロパティを上書きするアノテーション
 import org.springframework.test.context.TestPropertySource;
 // HTTP リクエストを擬似実行するクライアント
@@ -60,7 +60,7 @@ class RateLimitFilterTest {
     private MockMvc mockMvc;
 
     // コントローラが依存するカテゴリサービスのモック
-    @MockBean
+    @MockitoBean
     private CategoryService categoryService;
 
     // 各テスト前にサービスのモック応答を用意する

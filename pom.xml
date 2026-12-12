@@ -13,7 +13,7 @@
         <!-- 親 POM のアーティファクト ID -->
         <artifactId>spring-boot-starter-parent</artifactId>
         <!-- 親 POM のバージョン（Spring Boot 3.3 系） -->
-        <version>3.3.5</version>
+        <version>4.1.2</version>
         <!-- 親 POM をリポジトリから取得する設定 -->
         <relativePath/>
     </parent>
@@ -44,7 +44,7 @@
             <!-- Spring Boot のグループ ID -->
             <groupId>org.springframework.boot</groupId>
             <!-- Web スターター -->
-            <artifactId>spring-boot-starter-web</artifactId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
         </dependency>
 
         <!-- Spring Data JPA（DB アクセス）機能 -->
@@ -100,7 +100,7 @@
             <!-- Spring Boot のグループ ID -->
             <groupId>org.springframework.boot</groupId>
             <!-- OAuth2 Resource Server スターター -->
-            <artifactId>spring-boot-starter-oauth2-resource-server</artifactId>
+            <artifactId>spring-boot-starter-security-oauth2-resource-server</artifactId>
         </dependency>
 
         <!-- テスト関連の依存（JUnit 等を含む） -->
@@ -108,7 +108,7 @@
             <!-- Spring Boot のグループ ID -->
             <groupId>org.springframework.boot</groupId>
             <!-- テストスターター -->
-            <artifactId>spring-boot-starter-test</artifactId>
+            <artifactId>spring-boot-starter-webmvc-test</artifactId>
             <!-- テスト時のみ有効なスコープ -->
             <scope>test</scope>
         </dependency>
@@ -116,10 +116,16 @@
         <!-- Spring Security のテスト支援ライブラリ（MockMvc でのセキュリティ設定検証用） -->
         <dependency>
             <!-- Spring Security のグループ ID -->
-            <groupId>org.springframework.security</groupId>
+            <groupId>org.springframework.boot</groupId>
             <!-- テスト用モジュール -->
-            <artifactId>spring-security-test</artifactId>
+            <artifactId>spring-boot-starter-security-test</artifactId>
             <!-- テスト時のみ有効なスコープ -->
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa-test</artifactId>
             <scope>test</scope>
         </dependency>
 

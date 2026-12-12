@@ -237,7 +237,7 @@ class AuditLogReadmeDdlTest {
                         "org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy")
                 // Spring Boot の既定と同じ論理命名規則を使う
                 .applySetting(AvailableSettings.IMPLICIT_NAMING_STRATEGY,
-                        "org.springframework.boot.orm.jpa.hibernate.SpringImplicitNamingStrategy")
+                        "org.springframework.boot.hibernate.SpringImplicitNamingStrategy")
                 // 設定を確定してレジストリを作る
                 .build();
         // レジストリは内部でスレッドや設定を保持するため、使い終わったら必ず解放する（§8）

@@ -12,7 +12,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 1. プロジェクト概要
 
-支出を記録し月ごとに集計する家計簿バックエンド REST API の単一プロジェクト。Java 21 / Spring Boot 3.3.5 / PostgreSQL 19 / Maven / Docker で、アプリ一式はリポジトリ直下に置く（`pom.xml` ・ `src/` ・ `Dockerfile` ・ `docker-compose.yml`）。
+支出を記録し月ごとに集計する家計簿バックエンド REST API の単一プロジェクト。Java 21 / Spring Boot 4.1.2 / PostgreSQL 19 / Maven / Docker で、アプリ一式はリポジトリ直下に置く（`pom.xml` ・ `src/` ・ `Dockerfile` ・ `docker-compose.yml`）。
 
 UI を持たない API で、ドメイン語彙は日本語（カテゴリ / 支出 / 金額 / 月ごとの集計、食費・交通費・娯楽費 等）。README は日英 2 言語。
 

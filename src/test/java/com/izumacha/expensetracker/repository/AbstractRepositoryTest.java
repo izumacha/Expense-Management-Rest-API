@@ -8,11 +8,11 @@ import com.izumacha.expensetracker.audit.AuditLogWriter;
 // 監査ログを「いつ書くか」を決めるコンポーネント
 import com.izumacha.expensetracker.audit.AuditRecorder;
 // 組込 DB への自動置換を制御するアノテーション
-import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabase;
+import org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTestDatabase;
 // スライステストへ追加の Bean を読み込ませるアノテーション
 import org.springframework.context.annotation.Import;
 // JPA リポジトリ層だけを読み込むスライステスト
-import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
+import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 // テスト実行時にプロパティを動的登録するためのレジストリ
 import org.springframework.test.context.DynamicPropertyRegistry;
 // 動的プロパティ登録メソッドを示すアノテーション

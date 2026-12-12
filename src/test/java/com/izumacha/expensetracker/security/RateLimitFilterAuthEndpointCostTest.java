@@ -2,7 +2,7 @@
 package com.izumacha.expensetracker.security;
 
 // JSON 応答を書き出すための Jackson の中心クラス
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 // トークン発行エンドポイントのパス定数（本番実装と同じ定義元を参照する）
 import com.izumacha.expensetracker.config.SecurityConfig;
 
