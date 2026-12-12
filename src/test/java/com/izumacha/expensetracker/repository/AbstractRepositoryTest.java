@@ -35,10 +35,10 @@ import org.testcontainers.containers.PostgreSQLContainer;
 @Import({AuditRecorder.class, AuditLogWriter.class, AuditActorResolver.class})
 abstract class AbstractRepositoryTest {
 
-    // 全テストクラスで共有する単一の PostgreSQL 16 コンテナ（シングルトン・パターン）
+    // 全テストクラスで共有する単一の PostgreSQL 19 コンテナ（シングルトン・パターン）
     static final PostgreSQLContainer<?> POSTGRES =
-            // 本番と同じ PostgreSQL 16 を使う
-            new PostgreSQLContainer<>("postgres:16-alpine");
+            // 本番と同じ PostgreSQL 19 を使う
+            new PostgreSQLContainer<>("postgres:19");
 
     // クラス初期化時に一度だけコンテナを起動する（JVM 終了まで生存し Ryuk が後始末する）
     static {

@@ -2,8 +2,8 @@
 services:
   # PostgreSQL データベースサービス
   db:
-    # 使用するイメージ（PostgreSQL 16）
-    image: postgres:16
+    # 使用するイメージ（PostgreSQL 19）
+    image: postgres:19
     # コンテナ名を分かりやすく固定する
     container_name: expense-tracker-db
     # DB の初期化用環境変数
@@ -17,7 +17,7 @@ services:
     # データを永続化するボリュームマウント
     volumes:
       # 名前付きボリュームを PostgreSQL のデータ領域に割り当てる
-      - db-data:/var/lib/postgresql/data
+      - db-data-pg19:/var/lib/postgresql
     # ホストへポートを公開する（ローカル確認用にループバックのみへ限定し、外部公開しない）
     ports:
       # ホストの 127.0.0.1:5432 をコンテナ 5432 に割り当てる（外部からは到達不可）
@@ -74,4 +74,4 @@ services:
 # 名前付きボリュームの定義
 volumes:
   # DB データ永続化用ボリューム
-  db-data:
+  db-data-pg19:
